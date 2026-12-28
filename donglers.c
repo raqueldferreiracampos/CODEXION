@@ -6,7 +6,7 @@
 /*   By: raferrei <raferrei@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:06:58 by raferrei          #+#    #+#             */
-/*   Updated: 2026/12/21 14:16:15 by raferrei         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:14:46 by raferrei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	assign_donglers(t_dongler *dongler_arr, int n_coders)
 	return (0);
 }
 
-void	destroy_mutex(t_dongler *dongler_arr, int n_coders)
+void	destroy_donglers(t_dongler *dongler_arr, int n_coders)
 {
 	int	i;
 
@@ -60,4 +60,6 @@ void	destroy_mutex(t_dongler *dongler_arr, int n_coders)
 		pthread_mutex_destroy(&dongler_arr[i].mutex);
 		i++;
 	}
+	free(dongler_arr);
 }
+
